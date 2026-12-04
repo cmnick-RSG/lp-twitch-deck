@@ -125,6 +125,25 @@ GAMES = {
     # Worst Class Ever (Steam 5175310, Twitch 1079429381; no streams yet on release day)
     232932: "Playrooms",
     236012: "Worst Class Ever",
+    # added 2026-12-04 - 18 releases 12.10-06.12 picked by 30d SullyGnome yield (SteamDB weekly peaks)
+    229426: 'Exterminauts',  # co-op PvE shooter, beta
+    235488: 'No Asteroids',
+    234805: 'One More Lawn',
+    233526: 'Finals Week',  # SullyGnome name has a trailing space; the API ignores it
+    231900: 'just volleyball',
+    236491: 'How They Built the Pyramids',
+    219250: 'We Were Here Tomorrow',
+    226689: 'S.O.N.A.R.: Submarine Operators Not Actually Ready',
+    210215: 'Rat Game',  # Twitch 2093091237, released 2026-10-30
+    210334: 'Scam Line',
+    206499: 'Nomad Drive',
+    235426: 'Potato Please',
+    205404: 'Casualties: Unknown',
+    236400: 'SHRED A BILLION',
+    230548: 'Find the Needle',  # Twitch 1458901309, not 'One in Ten Million'
+    211850: 'DREADMOOR',
+    187257: 'Am I Nima',
+    234056: "Can 'Em All",
 }
 HEADER = ["Capture date", "Competitor game", "Streamer", "Peak viewers",
           "Followers", "Email", "Socials", "Status"]
@@ -188,6 +207,24 @@ GAME_COLORS = {
     "CRACK": "FFE082",
     "Playrooms": "F48FB1",
     "Worst Class Ever": "AED581",
+    'Exterminauts': "FFAB91",
+    'No Asteroids': "B2EBF2",
+    'One More Lawn': "C5E1A5",
+    'Finals Week': "FFE0B2",
+    'just volleyball': "81D4FA",
+    'How They Built the Pyramids': "FFCC80",
+    'We Were Here Tomorrow': "CE93D8",
+    'S.O.N.A.R.: Submarine Operators Not Actually Ready': "80CBC4",
+    'Rat Game': "BCAAA4",
+    'Scam Line': "F8BBD0",
+    'Nomad Drive': "A5D6A7",
+    'Potato Please': "FFF59D",
+    'Casualties: Unknown': "B39DDB",
+    'SHRED A BILLION': "DCEDC8",
+    'Find the Needle': "D7CCC8",
+    'DREADMOOR': "90CAF9",
+    'Am I Nima': "EF9A9A",
+    "Can 'Em All": "E6EE9C",
 }
 
 SULLY_H = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
