@@ -144,6 +144,13 @@ GAMES = {
     211850: 'DREADMOOR',
     187257: 'Am I Nima',
     234056: "Can 'Em All",
+    # added 2026-12-09 - Nikita's picks (SteamDB) + notable calendar releases 30.11-09.12
+    238138: 'Lost Bitcoin',
+    237853: 'SCRAPSCRAP',
+    232474: 'Hela: Of Mice & Magic',
+    194703: 'Blind Descent',
+    236500: 'Dirt Town',
+    227350: 'Guns of Eschaton',
 }
 HEADER = ["Capture date", "Competitor game", "Streamer", "Peak viewers",
           "Followers", "Email", "Socials", "Status"]
@@ -225,6 +232,12 @@ GAME_COLORS = {
     'DREADMOOR': "90CAF9",
     'Am I Nima': "EF9A9A",
     "Can 'Em All": "E6EE9C",
+    'Lost Bitcoin': "F0B27A",
+    'SCRAPSCRAP': "AED6F1",
+    'Hela: Of Mice & Magic': "D2B4DE",
+    'Blind Descent': "A3E4D7",
+    'Dirt Town': "F9E79F",
+    'Guns of Eschaton': "E59866",
 }
 
 SULLY_H = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
