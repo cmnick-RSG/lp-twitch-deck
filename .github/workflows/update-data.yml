@@ -173,7 +173,8 @@ jobs:
         continue-on-error: true
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-          LP_COMP_MIN: "100"
+          LP_COMP_MIN: "50"
+          LP_AVG_MIN: "50"
           LP_MIN_FOLLOWERS: "1000"
         run: |
           H=$(date -u +%H)

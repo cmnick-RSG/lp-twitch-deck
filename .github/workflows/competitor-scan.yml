@@ -10,7 +10,8 @@ on:
   workflow_dispatch: {}      # manual "Run workflow" button
 
 env:
-  LP_COMP_MIN: "100"         # min peak concurrent viewers to include
+  LP_COMP_MIN: "50"          # peak pre-filter; qualifying is 30d channel avg >= LP_AVG_MIN
+  LP_AVG_MIN: "50"
   LP_MIN_FOLLOWERS: "1000"   # drop fake/botted low-follower channels
 
 jobs:

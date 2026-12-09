@@ -33,7 +33,10 @@ SHEET_ID = "11x1FDXRGDZIKuyakmEjt2C5LrXC1-42K9eDdXkyTKuQ"      # MasterCRM
 EA_SHEET_ID = "1Vc3neddP-H0ANxKk96cDNm8HoIPz03fA6hilX3CXuxY"
 TAB = "Competitor Coverage"
 CHECKPOINT = os.environ.get("LP_CHECKPOINT", "competitor_scan_rows.json")
-THRESHOLD = int(os.environ.get("LP_COMP_MIN", "100"))
+THRESHOLD = int(os.environ.get("LP_COMP_MIN", "50"))   # peak in the game: cheap paging cutoff
+# Nikita 2026-12-09: qualify by the channel's AVERAGE viewers, 50+ = 30-day all-games
+# average (SullyGnome channeltables/games, channelviewtime / channelstreamtime).
+AVG_MIN = int(os.environ.get("LP_AVG_MIN", "50"))
 MIN_FOLL = int(os.environ.get("LP_MIN_FOLLOWERS", "1000"))  # drop fake/botted low-follower channels
 # languages we no longer source into the CRM (SullyGnome `language` field, lowercased).
 # NOTE: "russian" only — Ukrainian is a separate language and is NOT excluded.
@@ -908,6 +911,30 @@ def highlight_langs(sh, cc, start_row0, rows):
           f"({', '.join(sorted(HIGHLIGHT_LANGS))})")
 
 
+_AVG_CACHE = {}
+
+
+def channel_avg_30d(cid):
+    """Channel's 30-day average viewers across all games, or None if unknown."""
+    if not cid:
+        return None
+    if cid in _AVG_CACHE:
+        return _AVG_CACHE[cid]
+    u = f"https://sullygnome.com/api/tables/channeltables/games/30/{cid}/%20/1/2/desc/0/100"
+    val = None
+    for attempt in range(1, 4):
+        try:
+            d = requests.get(u, headers=SULLY_H, timeout=45).json().get("data") or []
+            if d:
+                st = d[0].get("channelstreamtime") or 0
+                val = (d[0].get("channelviewtime") or 0) / st if st else None
+            break
+        except Exception:  # noqa: BLE001
+            time.sleep(DELAY * attempt * 2)
+    _AVG_CACHE[cid] = val
+    return val
+
+
 def main():
     gc = gspread.authorize(creds())
     sh = gs(lambda: gc.open_by_key(SHEET_ID), what="open MasterCRM")
@@ -936,12 +963,16 @@ def main():
                      if (c.get("maxviewers") or 0) >= THRESHOLD
                      and (c.get("followers") or 0) >= MIN_FOLL
                      and (c.get("language") or "").strip().lower() not in EXCLUDE_LANGS]
-            print(f"  {name}: {len(chans)} channels (>= {THRESHOLD} peak & >= {MIN_FOLL} followers, "
+            print(f"  {name}: {len(chans)} channels (>= {THRESHOLD} peak, then 30d avg >= {AVG_MIN}; >= {MIN_FOLL} followers, "
                   f"excl. {'/'.join(sorted(EXCLUDE_LANGS))}, window={SCAN_WINDOW}d)")
             for c in chans:
                 login = (c.get("twitchurl") or "").rstrip("/").rsplit("/", 1)[-1].lower()
                 if not login or login in seen_logins or login in added_logins:
                     continue
+                avg = channel_avg_30d(c.get("id"))
+                time.sleep(0.5)
+                if avg is None or avg < AVG_MIN:
+                    continue  # qualify on the channel's 30d average, not the peak
                 email, socials, blob = enrich(login)
                 if not email:
                     email = deep_email(socials, login, c.get("displayname"))
