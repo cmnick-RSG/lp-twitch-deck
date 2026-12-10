@@ -737,14 +737,16 @@ def crm_seen(*books):
     logins, emails = set(), set()
     for sh in books:
         for w in sh.worksheets():
-            try:
-                vals = w.get_values(value_render_option="FORMULA")
-            except Exception:  # noqa: BLE001
-                vals = w.get_all_values()
+            # One read per tab across two big books trips the 60 reads/min quota
+            # (shared with the dashboard jobs): the 09:00 scan died on a 429 here
+            # most days in Dec 2026. Retry with backoff and pace the reads.
+            vals = gs(lambda: w.get_values(value_render_option="FORMULA"),
+                      tries=8, what=f"read '{w.title}'")
+            time.sleep(1.5)
             text = "\n".join("\t".join(str(c) for c in r) for r in vals).lower()
             logins |= handles(text)
             emails |= set(emails_in(text))
-        logins |= _hyperlink_logins(sh)
+        logins |= gs(lambda: _hyperlink_logins(sh), tries=8, what="hyperlinks")
     return logins, emails
 
 
