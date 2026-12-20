@@ -161,6 +161,9 @@ jobs:
   # It never touches repo files, data.json, or git, so it cannot affect the
   # dashboard path. Re-runs are harmless (everything is deduped).
   competitor:
+    # 21.12.2026: CRM moved to RSG Outreach; the scan must not write to the archived Master CRM.
+    # Re-enable by setting repo variable CRM_SCAN_ENABLED=1 (or deleting it) once the scan writes to the tool.
+    if: ${{ vars.CRM_SCAN_ENABLED != '0' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
